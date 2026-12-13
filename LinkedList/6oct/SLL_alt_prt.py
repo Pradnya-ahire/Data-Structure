@@ -24,6 +24,7 @@ class LinkedList:
         if temp:
             print(temp.data)
             
+            
 list  = LinkedList()
 n1 = Node(10)
 n2 = Node(-20)

@@ -32,6 +32,7 @@ class LinkedList:
 
     def delfirst_last(self):
         temp1=self.head
+        
         temp1=None
         prev =None
         temp =self.head=self.head.next

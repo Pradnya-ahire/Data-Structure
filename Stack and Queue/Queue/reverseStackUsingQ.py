@@ -1,3 +1,4 @@
+\
 class Node:
     def __init__(self, value):
         self.data = value
@@ -53,6 +54,7 @@ class linearQueue:
             self.rear.next = newnode
             self.rear=newnode
 
+
         else:
             self.front =self.rear=newnode
     def dequeue(self):
@@ -82,6 +84,7 @@ def reverse_stack(s1):
     #print("Reversed Stack")
     q1 = linearQueue()
     while not s1.isempty(): # pop from stack and enqueue to queue
+        
         q1.enqueue(Node(s1.pop())) 
     #q1.print()
 

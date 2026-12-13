@@ -1,64 +1,75 @@
+
 class Node:
-    def __init__(self,val):
+    def __init__(self, val):
         self.data = val
-        self.next =None
+        self.next = None
+
 
 class LinkedList:
     def __init__(self):
         self.head = None
-    def append(self,new_node):
+
+    def append(self, new_node):
         if self.head == None:
             self.head = new_node
-
         else:
             temp = self.head
-            while(temp.next != None):
+            while temp.next != None:
                 temp = temp.next
-            temp.next = new_node #Appending New Node
+            temp.next = new_node
 
-    def del_node(self,value):
+    def del_node(self, value):
         temp = self.head
-        #deleting first node
-        if temp.data == value:
-            self.head = self.head.next
+
+        # Case 1: Delete first node
+        if temp == None:
+            print("List is empty")
             return
-        while(temp):
-            if temp.data==value:
-                break
-            else:
-                prev = temp
-                temp = temp.next
 
-            if temp == None:
-                 print("Value is not present")
-            prev.next = temp.next
-            temp =None
-        
-           
+        if temp.data == value:
+            self.head = temp.next
+            return
 
-    def print(self):
-        temp = self.head
-        while(temp):
-            print(temp.data)
+        # Case 2: Search for the node
+        prev = temp
+        temp = temp.next
+
+        while temp != None:
+            if temp.data == value:
+                prev.next = temp.next
+                return
+
+            prev = temp
             temp = temp.next
 
-list  = LinkedList()
-n1 = Node(10)
-n2 = Node(20)
-n3 = Node(30)
-list.append(n1)
-list.append(n2)
-list.append(n3)
-list.append(Node(40))
+        # Case 3: Value not found
+        print("\nValue is not present")
 
-list.print()
-print()
+    def display(self):
+        temp = self.head
+        while temp != None:
+            print(temp.data, end=" ")
+            temp = temp.next
+        print()
 
 
-list.del_node(10)
-list.print()
-list.del_node(100)
-list.print()
+# Main program
+list1 = LinkedList()
 
+list1.append(Node(10))
+list1.append(Node(20))
+list1.append(Node(30))
+list1.append(Node(40))
 
+print("Original List:")
+list1.display()
+
+list1.del_node(10)
+
+print("After Deletion:")
+list1.display()
+
+list1.del_node(50)
+print("List: ")
+list1.display()
 
